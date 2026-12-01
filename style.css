@@ -260,6 +260,13 @@ main { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
 .d-proj li { margin-bottom: 3px; }
 .d-link { margin-top: auto; padding-top: 10px; font: 600 13px var(--mono); text-decoration: none; }
 
+.pf-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 14px; }
+.pf-tag { padding: 5px 12px; border-radius: 99px; border: 1px solid var(--line-2); background: var(--bg-2); font: 600 12px var(--mono); color: var(--muted); }
+.pf-tag:hover { border-color: var(--accent); color: var(--text); }
+.pf-tag.on { background: var(--accent); border-color: var(--accent); color: #062015; }
+.pf-count { margin-left: auto; font: 12px var(--mono); color: var(--muted); }
+.pf-empty { color: var(--muted); padding: 20px 0; }
+
 .d-contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
 .d-contact a { display: flex; flex-direction: column; padding: 14px 16px; border-radius: 10px; background: var(--bg-2); border: 1px solid var(--line); text-decoration: none; color: var(--text); }
 .d-contact a:hover { border-color: var(--accent); }

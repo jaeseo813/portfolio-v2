@@ -394,16 +394,19 @@ ${a.intro.map(esc).join("\n")}</pre>`);
       </div>`; },
     skills: () => `<div class="d-skills">${P.skills.map((s) => `<div class="d-skill"><h4>${esc(s.group)}</h4><div class="chips">${s.items.map((t) => `<span>${esc(t)}</span>`).join("")}</div></div>`).join("")}</div>`,
     activities: () => `<div class="d-timeline">${P.activities.map((y) => `<div class="d-year"><h4>${esc(y.year)}</h4><ul>${y.items.map((i) => `<li><b>${esc(i.title)}</b><span>${esc(i.role)}${i.period ? " · " + esc(i.period) : ""}</span></li>`).join("")}</ul></div>`).join("")}</div>`,
-    projects: () => `<div class="d-projects">${P.projects.map((p) => `
-      <article class="d-proj">
-        <header><h4>${esc(p.name)}</h4><span class="muted">${esc(p.period)}</span></header>
-        <p class="d-tagline">${esc(p.tagline)} <span class="d-rolechip">${esc(p.role)}</span></p>
-        <ul>${p.points.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
-        <div class="chips small">${p.stack.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
-        ${p.link ? `<a class="d-link" href="${esc(p.link)}" target="_blank" rel="noopener">GitHub →</a>` : ""}
-      </article>`).join("")}</div>`,
+    projects: () => `<div id="project-view">${renderProjectBoard(board)}</div>`,
     contact: () => `<div class="d-contact">${P.contact.map((c) => `<a href="${esc(c.href)}" ${c.href.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}><span class="muted">${esc(c.label)}</span><b>${esc(c.value)}</b></a>`).join("")}</div>`
   };
+  // 프로젝트 섹션 (js/projects.js): data.js → Project → ProjectBoard
+  const board = new ProjectBoard();
+  for (const data of P.projects) {
+    try {
+      board.add(new Project(data));
+    } catch (e) {
+      console.warn("프로젝트를 건너뜀:", e.message);   // 잘못된 항목 하나 때문에 페이지 전체가 멈추지 않게
+    }
+  }
+
   const LABEL = { about: "ABOUT", skills: "SKILLS", activities: "ACTIVITIES", projects: "PROJECTS", contact: "CONTACT" };
 
   function renderDossier(justUnlocked) {
@@ -472,6 +475,21 @@ ${a.intro.map(esc).join("\n")}</pre>`);
       e.preventDefault();
       go("/search?q=" + encodeURIComponent(e.target.q.value));
     }
+  });
+  // 태그 버튼을 누르면: board에게 선택을 부탁하고, 화면을 다시 그린다
+  document.getElementById("dossier-body").addEventListener("click", function (event) {
+    const button = event.target.closest(".pf-tag");   // 누른 곳에서 가장 가까운 태그 버튼 찾기
+    if (button === null) {
+      return;                                           // 태그 버튼이 아니면 아무것도 안 함
+    }
+
+    let tag = button.dataset.tag;   // <button data-tag="Backend"> 의 "Backend"
+    if (tag === "") {
+      tag = null;                   // "전체" 버튼은 값이 비어 있다 → null(전체)
+    }
+
+    board.select(tag);
+    document.getElementById("project-view").innerHTML = renderProjectBoard(board);
   });
   $("#mission-list").addEventListener("click", (e) => {
     const b = e.target.closest("[data-m]");

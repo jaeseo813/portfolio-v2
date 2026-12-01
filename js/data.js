@@ -1,4 +1,5 @@
 // 포트폴리오 내용 — 여기만 고치면 화면 전체에 반영됩니다.
+// 프로젝트를 추가할 때는 name·tags가 필수이고, period는 "YYYY.MM – YYYY.MM" 형식이면 순서를 검사합니다.
 window.PORTFOLIO = {
   about: {
     name: "심재서",
@@ -35,6 +36,7 @@ window.PORTFOLIO = {
   projects: [
     {
       name: "TeamUp",
+      tags: ["Backend", "Security"],
       tagline: "거리와 실력 기반 팀 스포츠 매칭 플랫폼 (농구·풋살·배드민턴)",
       period: "2026 · 진행 중", role: "PnP 학회 · Backend 코어 · 보안 설계",
       stack: ["FastAPI (async)", "MariaDB 공간 쿼리", "SQLAlchemy 2.0", "Alembic", "React · TypeScript", "Docker", "GitHub Actions", "Prometheus · Grafana"],
@@ -49,6 +51,7 @@ window.PORTFOLIO = {
     },
     {
       name: "OOPS",
+      tags: ["Backend"],
       tagline: "교내 일정과 정보를 한 번에",
       period: "2026.03 – 2026.06", role: "Backend 전체 구현 · 기획",
       stack: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "BeautifulSoup4"],
@@ -60,6 +63,7 @@ window.PORTFOLIO = {
     },
     {
       name: "Prome",
+      tags: ["Frontend"],
       tagline: "흩어져 있는 프롬프트를 한 곳에서",
       period: "2025.09 – 2025.11", role: "Frontend",
       stack: ["React", "JavaScript"],
@@ -68,6 +72,7 @@ window.PORTFOLIO = {
     },
     {
       name: "unibiz",
+      tags: ["Frontend"],
       tagline: "소상공인과 대학생을 이어주는 매칭 서비스",
       period: "2025.07 – 2025.08", role: "Frontend · 해커톤",
       stack: ["React", "JavaScript"],
